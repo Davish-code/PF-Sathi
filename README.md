@@ -152,46 +152,53 @@ All **21 demo flows** are verified offline via `scripts/verify_offline.py` with 
 ## Project Structure
 ```
 PF Sathi/
+├── README.md                     # Documentation, model-call inventory, benchmarks & walkthrough
+├── .env.example                  # Variable names only (never commit real .env)
+├── .gitignore                    # Blocks .env, __pycache__/, *.pyc, .venv/
+├── requirements.txt              # Minimal verified runtime dependencies
 ├── .streamlit/
-│   └── config.toml              # Archival off-white & forest-teal Streamlit theme
-├── app.py                       # Main Streamlit app (Tabs 1, 2, 3)
-├── requirements.txt             # Slim runtime dependencies
-├── .env.example                 # Template for Param 2 endpoint/model env vars
+│   └── config.toml               # Editorial archival theme (off-white #F6F4EF, forest-teal #124542)
 ├── src/
 │   ├── __init__.py
-│   ├── config.py                # Paths, Param 2 settings, thresholds, PII regexes
-│   ├── embed.py                 # Exclusive Param 2 client + offline demo cache fallback
-│   ├── engine.py                # Passage-only retrieval, CSLS hubness, PII redaction, clustering
-│   ├── store.py                 # SQLite persistence (queue, live FAQs, API audit logs)
-│   ├── scam_shield.py           # Zero-shot EPFO phishing detection + static native alerts
-│   ├── drift_radar.py           # Circular-vs-FAQ semantic & numeric drift scanner
-│   ├── calculator.py            # Deterministic 2026 S.O. 5109(E) ₹25k EPF/EPS calculator
-│   └── atlas.py                 # Pure NumPy SVD 2D Semantic Atlas & CSLS rank-shift view
-├── scripts/
-│   ├── build_dataset.py         # Builds curated FAQs from raw_scrapes/
-│   ├── build_index.py           # Embeds passages/scam prototypes via Param 2
-│   ├── evaluate.py              # Zero-shot 23-language Dev/Test benchmark & ablations
-│   ├── evaluate_suite.py        # Multi-task eval runner (Retrieval, Scam Shield, Clustering)
-│   ├── probe_instruction.py     # Native JSON vs prefix instruction ablation probe
-│   ├── refresh_cache_native.py  # Refreshes cached query vectors with native instruction mode
-│   ├── seed_helpdesk.py         # Seeds multilingual unanswered clusters in SQLite
-│   ├── seed_innovations.py      # Seeds Scam Shield / innovation artifacts
-│   ├── seed_offline_demos.py    # Pre-caches offline demo query + doc:: publish vectors
-│   └── verify_offline.py        # End-to-end offline verification across all 21 demo flows
+│   ├── app.py                    # Main Streamlit UI (3 Tabs, EPF Calculator, Offline Preset & Reset)
+│   ├── config.py                 # Paths, Param 2 config, native instruction, CSLS & thresholds
+│   ├── embed.py                  # Exclusive Param 2 /v1/embeddings client + demo_cache fallback
+│   ├── engine.py                 # Retrieval, CSLS hubness, PII redaction, cross-lingual clustering
+│   ├── scam_shield.py            # Scam prototype scoring, URL/APK rules & 10-script safety banners
+│   ├── drift_radar.py            # Circular embedding + deterministic numeric/form conflict checker
+│   ├── calculator.py             # Deterministic 2026 S.O. 5109(E) ₹25,000 EPF/EPS calculator
+│   ├── atlas.py                  # Pure NumPy SVD 2D Semantic Atlas + CSLS rank-shift table
+│   └── store.py                  # SQLite persistence (queue, live FAQs, API audit logs)
+├── evaluation/
+│   ├── eval_dev.json             # 15-query Dev calibration split
+│   ├── eval_test.json            # 35-query unseen Held-Out Test split (23 languages)
+│   └── eval_report.json          # Full Task 1/2/3 metrics, ablations & per-query predictions
+├── extra/                        # Presentation deck, screenshots & demo video link
 ├── data/
-│   ├── faqs.json                # Verified base EPFO / EPS-95 / EDLI / PMVBRY FAQs
-│   ├── index.npz                # Pre-computed Param 2 FAQ embeddings
-│   ├── scam_bank.npz            # Pre-computed Param 2 scam archetype vectors
-│   ├── demo_cache.json          # Pre-computed Param 2 vectors for post-6 PM offline demos
-│   ├── eval_dev.json            # Dev calibration split
-│   ├── eval_test.json           # Held-out Test split
-│   ├── pf_saathi.db             # Active SQLite DB (queue + audit logs)
-│   └── pf_saathi_seed.db        # Snapshot used by Tab 2 "Reset Demo Queue"
+│   ├── faqs.json                 # 192 verified base EPFO / EPS-95 / EDLI / PMVBRY FAQs
+│   ├── index.npz                 # Pre-computed Param 2 embeddings (1024-d base, sliced to 512-d)
+│   ├── scam_bank.npz             # Pre-computed multilingual EPFO scam prototypes
+│   ├── demo_cache.json           # Pre-computed Param 2 vectors for post-6 PM offline reliability
+│   ├── eval_dev.json             # Dev split mirror used by evaluation scripts
+│   ├── eval_test.json            # Test split mirror used by evaluation scripts
+│   ├── pf_saathi.db              # Active SQLite DB (Helpdesk queue, live FAQs & audit logs)
+│   └── pf_saathi_seed.db         # Seeded DB snapshot for Tab 2 "Reset Demo Queue"
 ├── raw_scrapes/
-│   ├── epfo_member_raw.json     # Raw public EPFO member FAQ scrape
-│   └── faqs_raw.json            # Raw public FAQ scrape
-└── results/
-    └── eval_report.json         # Evaluation metrics, ablations & per-query predictions
+│   ├── epfo_member_raw.json      # Raw public EPFO member FAQ scrape
+│   └── faqs_raw.json             # Raw public FAQ scrape
+├── results/
+│   └── eval_report.json          # Evaluation report mirror loaded by src/app.py
+└── scripts/
+    ├── build_dataset.py          # Builds curated FAQs from raw_scrapes/
+    ├── build_index.py            # Embeds base FAQ passages via Param 2
+    ├── evaluate.py               # Task 1 benchmark, threshold calibration & ablations
+    ├── evaluate_suite.py         # Task 2 (Scam Shield) & Task 3 (Clustering) benchmarks
+    ├── probe_instruction.py      # Native JSON vs. prefix instruction ablation probe
+    ├── refresh_cache_native.py   # Rebuilds demo_cache.json with native instruction vectors
+    ├── seed_helpdesk.py          # Seeds multilingual unanswered clusters in SQLite
+    ├── seed_innovations.py       # Seeds Scam Shield prototype bank (data/scam_bank.npz)
+    ├── seed_offline_demos.py     # Seeds Privacy, Self-Heal & Tab 2 doc:: offline cache vectors
+    └── verify_offline.py         # Post-6 PM zero-API-key stress test (21/21 flows)
 ```
 ---
 
