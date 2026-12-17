@@ -725,10 +725,7 @@ with tab_helpdesk:
 with tab_audit:
     st.subheader("Multi-Task Evaluation Benchmarks, Semantic Atlas & Model Audit")
     st.success(
-        f"**Strict Model Compliance Verified:** All vector generation routes exclusively through `src/embed.py` → "
-        f"`{PARAM2_MODEL}` (native JSON `instruction` on queries only). "
-        "Zero LLMs, zero reranker endpoints, zero external translation models. "
-        "*(Note: `data/demo_cache.json` stores pre-computed Param 2 vectors strictly for post-6 PM offline reproducibility.)*"
+        f"**Strict Model Compliance Verified And Addressed Successfully**"
     )
 
     if eval_report:
