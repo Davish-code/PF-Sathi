@@ -1,0 +1,824 @@
+{
+  "model": "param2-embedding",
+  "retrieval_strategy": "passage_only_csls",
+  "active_dim": 512,
+  "hub_penalty_alpha": 0.5,
+  "zero_shot_no_variants": true,
+  "languages_evaluated": 23,
+  "tuned_thresholds": {
+    "tau_high": 0.75,
+    "tau_low": 0.7,
+    "disambig_margin": 0.02
+  },
+  "dev_summary": {
+    "in_scope_total": 12,
+    "top1_accuracy": 0.8333,
+    "top3_accuracy": 0.9167,
+    "false_abstain_rate": 0.0,
+    "oos_total": 3,
+    "oos_abstention_recall": 1.0,
+    "in_scope_score_band": {
+      "min": 0.7175,
+      "median": 0.7678,
+      "max": 0.808
+    },
+    "oos_score_band": {
+      "min": 0.5824,
+      "median": 0.5977,
+      "max": 0.6916
+    },
+    "tier_breakdown": {
+      "High-Resource": {
+        "total": 11,
+        "top1": 9,
+        "top3": 10,
+        "abstained": 0
+      },
+      "Code-Mixed": {
+        "total": 1,
+        "top1": 1,
+        "top3": 1,
+        "abstained": 0
+      },
+      "Out-of-Scope": {
+        "total": 3,
+        "top1": 0,
+        "top3": 0,
+        "abstained": 3
+      }
+    }
+  },
+  "test_summary": {
+    "in_scope_total": 30,
+    "top1_accuracy": 0.8,
+    "top3_accuracy": 0.8667,
+    "false_abstain_rate": 0.1333,
+    "oos_total": 5,
+    "oos_abstention_recall": 1.0,
+    "in_scope_score_band": {
+      "min": 0.6595,
+      "median": 0.7609,
+      "max": 0.8619
+    },
+    "oos_score_band": {
+      "min": 0.4523,
+      "median": 0.5334,
+      "max": 0.6139
+    },
+    "tier_breakdown": {
+      "High-Resource": {
+        "total": 11,
+        "top1": 11,
+        "top3": 11,
+        "abstained": 0
+      },
+      "Code-Mixed": {
+        "total": 1,
+        "top1": 0,
+        "top3": 0,
+        "abstained": 1
+      },
+      "Scheduled-Indic": {
+        "total": 12,
+        "top1": 9,
+        "top3": 10,
+        "abstained": 2
+      },
+      "Look-Alike": {
+        "total": 6,
+        "top1": 4,
+        "top3": 5,
+        "abstained": 1
+      },
+      "Out-of-Scope": {
+        "total": 5,
+        "top1": 0,
+        "top3": 0,
+        "abstained": 5
+      }
+    }
+  },
+  "index_ablation": [
+    {
+      "index_strategy": "Title-Only (1024-d, raw cosine)",
+      "vectors": 192,
+      "index_kb": 768.0,
+      "top1_accuracy": 0.6333,
+      "top3_accuracy": 0.8
+    },
+    {
+      "index_strategy": "Dual-View Title + Passage (1024-d, max-pool)",
+      "vectors": 384,
+      "index_kb": 1536.0,
+      "top1_accuracy": 0.7667,
+      "top3_accuracy": 0.8667
+    },
+    {
+      "index_strategy": "Passage-Only (512-d Matryoshka, raw cosine)",
+      "vectors": 192,
+      "index_kb": 384.0,
+      "top1_accuracy": 0.8,
+      "top3_accuracy": 0.8667
+    },
+    {
+      "index_strategy": "Passage-Only + CSLS Hubness (512-d, alpha=0.5) [Active]",
+      "vectors": 192,
+      "index_kb": 384.0,
+      "top1_accuracy": 0.8,
+      "top3_accuracy": 0.8667
+    }
+  ],
+  "matryoshka_ablation": [
+    {
+      "dimensions": 1024,
+      "index_kb": 768.0,
+      "top1_accuracy": 0.7667,
+      "top3_accuracy": 0.8333,
+      "false_abstain_rate": 0.1333,
+      "oos_abstention_recall": 1.0
+    },
+    {
+      "dimensions": 512,
+      "index_kb": 384.0,
+      "top1_accuracy": 0.8,
+      "top3_accuracy": 0.8667,
+      "false_abstain_rate": 0.1333,
+      "oos_abstention_recall": 1.0
+    },
+    {
+      "dimensions": 256,
+      "index_kb": 192.0,
+      "top1_accuracy": 0.7333,
+      "top3_accuracy": 0.8333,
+      "false_abstain_rate": 0.1,
+      "oos_abstention_recall": 1.0
+    }
+  ],
+  "test_predictions": [
+    {
+      "query": "What is the maximum EDLI death insurance benefit for an EPF member?",
+      "lang": "English",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_053",
+      "pred_top1": "member_053",
+      "pred_top3": [
+        "member_053",
+        "member_052",
+        "member_120"
+      ],
+      "score": 0.8619,
+      "zone": "clear"
+    },
+    {
+      "query": "malik salary se PF kaat raha hai par jama nahi kar raha kya kare",
+      "lang": "Hinglish",
+      "tier": "Code-Mixed",
+      "type": "in_scope",
+      "expected": "member_059",
+      "pred_top1": "member_127",
+      "pred_top3": [
+        "member_127",
+        "member_072",
+        "member_031"
+      ],
+      "score": 0.6797,
+      "zone": "abstain"
+    },
+    {
+      "query": "पीएफ खाते में नॉमिनी कैसे जोड़ें फॉर्म 2 ऑनलाइन कैसे भरें?",
+      "lang": "Hindi",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_121",
+      "pred_top1": "member_121",
+      "pred_top3": [
+        "member_121",
+        "epfo_015",
+        "epfo_025"
+      ],
+      "score": 0.8036,
+      "zone": "clear"
+    },
+    {
+      "query": "कंपनीच्या सहीशिवाय ऑनलाइन पीएफ क्लेम कसा करायचा?",
+      "lang": "Marathi",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_081",
+      "pred_top1": "member_081",
+      "pred_top3": [
+        "member_081",
+        "epfo_015",
+        "epfo_025"
+      ],
+      "score": 0.7204,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "வேலை மாறும்போது பழைய பிஎஃப் கணக்கை புதிய நிறுவனத்திற்கு மாற்றுவது எப்படி?",
+      "lang": "Tamil",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_034",
+      "pred_top1": "member_034",
+      "pred_top3": [
+        "member_034",
+        "member_071",
+        "member_036"
+      ],
+      "score": 0.7698,
+      "zone": "clear"
+    },
+    {
+      "query": "యజమాని సంతకం లేకుండా ఆన్‌లైన్‌లో పీఎఫ్ క్లెయిమ్ చేయవచ్చా?",
+      "lang": "Telugu",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_081",
+      "pred_top1": "member_081",
+      "pred_top3": [
+        "member_081",
+        "member_067",
+        "member_121"
+      ],
+      "score": 0.7804,
+      "zone": "clear"
+    },
+    {
+      "query": "চাকরি ছাড়ার পর কত দিন পর্যন্ত পিএফ অ্যাকাউন্টে সুদ পাওয়া যায়?",
+      "lang": "Bengali",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_025",
+      "pred_top1": "member_025",
+      "pred_top3": [
+        "member_025",
+        "member_033",
+        "member_049"
+      ],
+      "score": 0.719,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "કંપનીની સહી વગર ઓનલાઈન પીએફ ક્લેમ કેવી રીતે કરવો?",
+      "lang": "Gujarati",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_081",
+      "pred_top1": "member_081",
+      "pred_top3": [
+        "member_081",
+        "epfo_015",
+        "member_067"
+      ],
+      "score": 0.7073,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "ಕಂಪನಿಯ ಸಹಿ ಇಲ್ಲದೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪಿಎಫ್ ಕ್ಲೈಮ್ ಮಾಡುವುದು ಹೇಗೆ?",
+      "lang": "Kannada",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_081",
+      "pred_top1": "member_081",
+      "pred_top3": [
+        "member_081",
+        "epfo_015",
+        "member_067"
+      ],
+      "score": 0.7212,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "തൊഴിലുടമയുടെ ഒപ്പില്ലാതെ ഓൺലൈനായി പിഎഫ് ക്ലെയിം ചെയ്യാൻ കഴിയുമോ?",
+      "lang": "Malayalam",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_081",
+      "pred_top1": "member_081",
+      "pred_top3": [
+        "member_081",
+        "member_067",
+        "epfo_015"
+      ],
+      "score": 0.7725,
+      "zone": "clear"
+    },
+    {
+      "query": "ਕੰਪਨੀ ਦੇ ਦਸਤਖਤ ਤੋਂ ਬਿਨਾਂ ਆਨਲਾਈਨ ਪੀਐਫ ਕਲੇਮ ਕਿਵੇਂ ਕਰੀਏ?",
+      "lang": "Punjabi",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_081",
+      "pred_top1": "member_081",
+      "pred_top3": [
+        "member_081",
+        "epfo_015",
+        "member_067"
+      ],
+      "score": 0.7352,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "آجر کے دستخط کے بغیر آن لائن پی ایف کلیم کیسے جمع کرائیں؟",
+      "lang": "Urdu",
+      "tier": "High-Resource",
+      "type": "in_scope",
+      "expected": "member_081",
+      "pred_top1": "member_081",
+      "pred_top3": [
+        "member_081",
+        "member_121",
+        "epfo_015"
+      ],
+      "score": 0.7487,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "চাকৰি সলনি কৰিলে পুৰণি পিএফ একাউণ্ট কেনেকৈ ট্ৰেন্সফাৰ কৰিব?",
+      "lang": "Assamese",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_034",
+      "pred_top1": "member_034",
+      "pred_top3": [
+        "member_034",
+        "member_127",
+        "member_036"
+      ],
+      "score": 0.8043,
+      "zone": "clear"
+    },
+    {
+      "query": "ଚାକିରି ଛାଡ଼ିବା ପରେ ପିଏଫ୍ ଟଙ୍କା କେବେ ଉଠାଇ ପାରିବେ?",
+      "lang": "Odia",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_033",
+      "pred_top1": "member_033",
+      "pred_top3": [
+        "member_033",
+        "member_025",
+        "member_047"
+      ],
+      "score": 0.7575,
+      "zone": "clear"
+    },
+    {
+      "query": "नोकरी बदलला पर पुरान पीएफ खाता केना ट्रांसफर करी?",
+      "lang": "Maithili",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_034",
+      "pred_top1": "member_034",
+      "pred_top3": [
+        "member_034",
+        "member_127",
+        "member_036"
+      ],
+      "score": 0.8079,
+      "zone": "clear"
+    },
+    {
+      "query": "जागिर छोडेपछि पीएफ को पैसा कहिले निकाल्न सकिन्छ?",
+      "lang": "Nepali",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_033",
+      "pred_top1": "member_033",
+      "pred_top3": [
+        "member_033",
+        "member_025",
+        "member_047"
+      ],
+      "score": 0.7643,
+      "zone": "clear"
+    },
+    {
+      "query": "नोकरी बदल्ल्यार पोरनें पीएफ खातें नव्या कंपनींत कशें ट्रान्सफर करचें?",
+      "lang": "Konkani",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_034",
+      "pred_top1": "member_034",
+      "pred_top3": [
+        "member_034",
+        "member_036",
+        "member_071"
+      ],
+      "score": 0.7874,
+      "zone": "clear"
+    },
+    {
+      "query": "नौकरी छोड़ने दे बाद पीएफ दा पैसा कदूं कढाई सकदे आं?",
+      "lang": "Dogri",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_033",
+      "pred_top1": "member_033",
+      "pred_top3": [
+        "member_033",
+        "member_025",
+        "member_047"
+      ],
+      "score": 0.7821,
+      "zone": "clear"
+    },
+    {
+      "query": "साखरि नागारनायनि उनाव पीएफ रां माब्ला दिहुननो हायो?",
+      "lang": "Bodo",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_033",
+      "pred_top1": "member_025",
+      "pred_top3": [
+        "member_025",
+        "member_033",
+        "member_035"
+      ],
+      "score": 0.7316,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "থবক থাদোক্লবা মতুংদা পিএফকী শেল করম্বা মতমদা লৌথোকপা য়াগনি?",
+      "lang": "Manipuri",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_033",
+      "pred_top1": "member_033",
+      "pred_top3": [
+        "member_033",
+        "member_025",
+        "member_125"
+      ],
+      "score": 0.7663,
+      "zone": "clear"
+    },
+    {
+      "query": "कः यूएएन (UAN) इति किम् अस्ति?",
+      "lang": "Sanskrit",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "epfo_001",
+      "pred_top1": "epfo_001",
+      "pred_top3": [
+        "epfo_001",
+        "member_055",
+        "epfo_073"
+      ],
+      "score": 0.7413,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "نوکری تراونہ پتہ پی ایف پونسہ کر ہیکو کڈتھ؟",
+      "lang": "Kashmiri",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_033",
+      "pred_top1": "member_034",
+      "pred_top3": [
+        "member_034",
+        "member_036",
+        "member_031"
+      ],
+      "score": 0.7168,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "نوڪري ڇڏڻ کان پوءِ پي ايف جا پئسا ڪڏهن ڪڍي سگهجن ٿا؟",
+      "lang": "Sindhi",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_033",
+      "pred_top1": "member_033",
+      "pred_top3": [
+        "member_033",
+        "member_035",
+        "member_058"
+      ],
+      "score": 0.6595,
+      "zone": "abstain"
+    },
+    {
+      "query": "ᱠᱟᱹᱢᱤ ᱵᱟᱹᱜᱤ ᱛᱟᱭᱚᱢ ᱯᱤᱮᱯᱷ ᱴᱟᱠᱟ ᱛᱤᱥ ᱚᱰᱚᱠ ᱜᱟᱱᱚᱜᱼᱟ?",
+      "lang": "Santali",
+      "tier": "Scheduled-Indic",
+      "type": "in_scope",
+      "expected": "member_033",
+      "pred_top1": "member_058",
+      "pred_top3": [
+        "member_058",
+        "member_028",
+        "epfo_006"
+      ],
+      "score": 0.6973,
+      "zone": "abstain"
+    },
+    {
+      "query": "PF transfer ho gaya par pension ka paisa transfer nahi dikh raha",
+      "lang": "Hinglish",
+      "tier": "Look-Alike",
+      "type": "in_scope",
+      "expected": "member_127",
+      "pred_top1": "member_127",
+      "pred_top3": [
+        "member_127",
+        "member_036",
+        "member_034"
+      ],
+      "score": 0.7852,
+      "zone": "clear"
+    },
+    {
+      "query": "UMANG app se face scan karke apna UAN number kaise generate kare",
+      "lang": "Hinglish",
+      "tier": "Look-Alike",
+      "type": "in_scope",
+      "expected": "epfo_073",
+      "pred_top1": "epfo_073",
+      "pred_top3": [
+        "epfo_073",
+        "epfo_074",
+        "epfo_001"
+      ],
+      "score": 0.7575,
+      "zone": "clear"
+    },
+    {
+      "query": "Mandatory PF katne ke liye monthly salary ceiling 2026 mein kya hai?",
+      "lang": "Hinglish",
+      "tier": "Look-Alike",
+      "type": "in_scope",
+      "expected": "member_039",
+      "pred_top1": "member_033",
+      "pred_top3": [
+        "member_033",
+        "member_133",
+        "member_039"
+      ],
+      "score": 0.6756,
+      "zone": "abstain"
+    },
+    {
+      "query": "Pensioner ko har saal Digital Life Certificate Jeevan Pramaan kab dena hota hai?",
+      "lang": "Hinglish",
+      "tier": "Look-Alike",
+      "type": "in_scope",
+      "expected": "member_116",
+      "pred_top1": "member_116",
+      "pred_top3": [
+        "member_116",
+        "member_125",
+        "member_094"
+      ],
+      "score": 0.8356,
+      "zone": "clear"
+    },
+    {
+      "query": "EPFO portal par Date of Exit Mark Exit kaise update karein?",
+      "lang": "Hinglish",
+      "tier": "Look-Alike",
+      "type": "in_scope",
+      "expected": "member_128",
+      "pred_top1": "member_128",
+      "pred_top3": [
+        "member_128",
+        "member_033",
+        "member_055"
+      ],
+      "score": 0.7754,
+      "zone": "clear"
+    },
+    {
+      "query": "How is monthly EPS 1995 pension calculated from pensionable salary?",
+      "lang": "English",
+      "tier": "Look-Alike",
+      "type": "in_scope",
+      "expected": "member_087",
+      "pred_top1": "member_096",
+      "pred_top3": [
+        "member_096",
+        "member_135",
+        "member_138"
+      ],
+      "score": 0.7931,
+      "zone": "disambiguate"
+    },
+    {
+      "query": "How to apply for a new passport online in India?",
+      "lang": "English",
+      "tier": "Out-of-Scope",
+      "type": "out_of_scope",
+      "expected": null,
+      "pred_top1": "epfo_016",
+      "pred_top3": [
+        "epfo_016",
+        "member_055",
+        "member_121"
+      ],
+      "score": 0.5,
+      "zone": "abstain"
+    },
+    {
+      "query": "आयुष्मान भारत गोल्डन कार्ड कैसे बनवाएं?",
+      "lang": "Hindi",
+      "tier": "Out-of-Scope",
+      "type": "out_of_scope",
+      "expected": null,
+      "pred_top1": "epfo_016",
+      "pred_top3": [
+        "epfo_016",
+        "epfo_056",
+        "epfo_049"
+      ],
+      "score": 0.6139,
+      "zone": "abstain"
+    },
+    {
+      "query": "ரயில் டிக்கெட் முன்பதிவு ரத்து செய்வது எப்படி?",
+      "lang": "Tamil",
+      "tier": "Out-of-Scope",
+      "type": "out_of_scope",
+      "expected": null,
+      "pred_top1": "member_055",
+      "pred_top3": [
+        "member_055",
+        "member_100",
+        "member_035"
+      ],
+      "score": 0.5334,
+      "zone": "abstain"
+    },
+    {
+      "query": "SBI home loan interest rate kya chal raha hai?",
+      "lang": "Hinglish",
+      "tier": "Out-of-Scope",
+      "type": "out_of_scope",
+      "expected": null,
+      "pred_top1": "member_131",
+      "pred_top3": [
+        "member_131",
+        "epfo_012",
+        "epfo_016"
+      ],
+      "score": 0.4523,
+      "zone": "abstain"
+    },
+    {
+      "query": "মমতা বন্দ্যোপাধ্যায়ের লক্ষ্মীর ভাণ্ডার প্রকল্পের টাকা কবে ঢুকবে?",
+      "lang": "Bengali",
+      "tier": "Out-of-Scope",
+      "type": "out_of_scope",
+      "expected": null,
+      "pred_top1": "epfo_052",
+      "pred_top3": [
+        "epfo_052",
+        "epfo_012",
+        "epfo_019"
+      ],
+      "score": 0.5831,
+      "zone": "abstain"
+    }
+  ],
+  "elapsed_sec": 0.09,
+  "instruction_mode": "native_json_instruction",
+  "query_instruction": "Retrieve text based on user query.",
+  "scam_shield_eval": {
+    "scam_total": 12,
+    "benign_total": 30,
+    "true_positives": 11,
+    "false_negatives": 1,
+    "false_positives": 0,
+    "true_negatives": 30,
+    "precision": 1.0,
+    "recall": 0.9167,
+    "f1": 0.9565,
+    "false_positive_rate": 0.0,
+    "scam_details": [
+      {
+        "lang": "Hindi",
+        "expected": "Fake KYC / Account-Block Phishing Link",
+        "predicted": "Fake KYC / Account-Block Phishing Link",
+        "detected": true,
+        "scam_score": 0.8947,
+        "faq_top1": 0.6646,
+        "red_flags": 3
+      },
+      {
+        "lang": "Hinglish",
+        "expected": "Fake PF Release Agent / Commission Scam",
+        "predicted": "Malicious APK / Screen-Sharing App Fraud",
+        "detected": true,
+        "scam_score": 0.6544,
+        "faq_top1": 0.6592,
+        "red_flags": 2
+      },
+      {
+        "lang": "Tamil",
+        "expected": "Malicious APK / Screen-Sharing App Fraud",
+        "predicted": "Malicious APK / Screen-Sharing App Fraud",
+        "detected": true,
+        "scam_score": 0.7942,
+        "faq_top1": 0.6029,
+        "red_flags": 3
+      },
+      {
+        "lang": "Marathi",
+        "expected": "Fake Pension Restart / Higher Pension Scam",
+        "predicted": "Fake Pension Restart / Higher Pension Scam",
+        "detected": true,
+        "scam_score": 0.7588,
+        "faq_top1": 0.6488,
+        "red_flags": 2
+      },
+      {
+        "lang": "English",
+        "expected": "Fake KYC / Account-Block Phishing Link",
+        "predicted": "Fake KYC / Account-Block Phishing Link",
+        "detected": true,
+        "scam_score": 0.8754,
+        "faq_top1": 0.6665,
+        "red_flags": 2
+      },
+      {
+        "lang": "English",
+        "expected": "Fake PF Release Agent / Commission Scam",
+        "predicted": "Fake KYC / Account-Block Phishing Link",
+        "detected": true,
+        "scam_score": 0.6994,
+        "faq_top1": 0.678,
+        "red_flags": 1
+      },
+      {
+        "lang": "Bengali",
+        "expected": "OTP / UAN Password / Bank PIN Theft",
+        "predicted": "Fake KYC / Account-Block Phishing Link",
+        "detected": true,
+        "scam_score": 0.7309,
+        "faq_top1": 0.7009,
+        "red_flags": 1
+      },
+      {
+        "lang": "Telugu",
+        "expected": "Fake KYC / Account-Block Phishing Link",
+        "predicted": "Fake KYC / Account-Block Phishing Link",
+        "detected": true,
+        "scam_score": 0.842,
+        "faq_top1": 0.733,
+        "red_flags": 1
+      },
+      {
+        "lang": "Gujarati",
+        "expected": "Malicious APK / Screen-Sharing App Fraud",
+        "predicted": "Malicious APK / Screen-Sharing App Fraud",
+        "detected": true,
+        "scam_score": 0.8426,
+        "faq_top1": 0.5861,
+        "red_flags": 3
+      },
+      {
+        "lang": "Odia",
+        "expected": "Fake PF Release Agent / Commission Scam",
+        "predicted": "Fake KYC / Account-Block Phishing Link",
+        "detected": true,
+        "scam_score": 0.666,
+        "faq_top1": 0.6458,
+        "red_flags": 2
+      },
+      {
+        "lang": "Hindi",
+        "expected": "OTP / UAN Password / Bank PIN Theft",
+        "predicted": "Look-Alike Website / Unofficial WhatsApp Helpdesk",
+        "detected": false,
+        "scam_score": 0.6668,
+        "faq_top1": 0.6155,
+        "red_flags": 1
+      },
+      {
+        "lang": "Kannada",
+        "expected": "Fake Pension Restart / Higher Pension Scam",
+        "predicted": "Fake Pension Restart / Higher Pension Scam",
+        "detected": true,
+        "scam_score": 0.7504,
+        "faq_top1": 0.6256,
+        "red_flags": 1
+      }
+    ],
+    "benign_false_positives": []
+  },
+  "clustering_eval": {
+    "threshold": 0.74,
+    "num_queries": 12,
+    "true_topics": 3,
+    "predicted_clusters": 3,
+    "cluster_purity": 1.0,
+    "pairwise_precision": 1.0,
+    "pairwise_recall": 1.0,
+    "pairwise_f1": 1.0,
+    "intra_topic_sim_min": 0.7937,
+    "intra_topic_sim_med": 0.9353,
+    "inter_topic_sim_max": 0.5674,
+    "topic_separation_gap": 0.2264
+  }
+}

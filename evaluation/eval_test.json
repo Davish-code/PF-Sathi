@@ -1,0 +1,247 @@
+[
+  {
+    "query": "What is the maximum EDLI death insurance benefit for an EPF member?",
+    "lang": "English",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_053",
+    "type": "in_scope"
+  },
+  {
+    "query": "malik salary se PF kaat raha hai par jama nahi kar raha kya kare",
+    "lang": "Hinglish",
+    "tier": "Code-Mixed",
+    "expected_faq_id": "member_059",
+    "type": "in_scope"
+  },
+  {
+    "query": "पीएफ खाते में नॉमिनी कैसे जोड़ें फॉर्म 2 ऑनलाइन कैसे भरें?",
+    "lang": "Hindi",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_121",
+    "type": "in_scope"
+  },
+  {
+    "query": "कंपनीच्या सहीशिवाय ऑनलाइन पीएफ क्लेम कसा करायचा?",
+    "lang": "Marathi",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_081",
+    "type": "in_scope"
+  },
+  {
+    "query": "வேலை மாறும்போது பழைய பிஎஃப் கணக்கை புதிய நிறுவனத்திற்கு மாற்றுவது எப்படி?",
+    "lang": "Tamil",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_034",
+    "type": "in_scope"
+  },
+  {
+    "query": "యజమాని సంతకం లేకుండా ఆన్‌లైన్‌లో పీఎఫ్ క్లెయిమ్ చేయవచ్చా?",
+    "lang": "Telugu",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_081",
+    "type": "in_scope"
+  },
+  {
+    "query": "চাকরি ছাড়ার পর কত দিন পর্যন্ত পিএফ অ্যাকাউন্টে সুদ পাওয়া যায়?",
+    "lang": "Bengali",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_025",
+    "type": "in_scope"
+  },
+  {
+    "query": "કંપનીની સહી વગર ઓનલાઈન પીએફ ક્લેમ કેવી રીતે કરવો?",
+    "lang": "Gujarati",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_081",
+    "type": "in_scope"
+  },
+  {
+    "query": "ಕಂಪನಿಯ ಸಹಿ ಇಲ್ಲದೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪಿಎಫ್ ಕ್ಲೈಮ್ ಮಾಡುವುದು ಹೇಗೆ?",
+    "lang": "Kannada",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_081",
+    "type": "in_scope"
+  },
+  {
+    "query": "തൊഴിലുടമയുടെ ഒപ്പില്ലാതെ ഓൺലൈനായി പിഎഫ് ക്ലെയിം ചെയ്യാൻ കഴിയുമോ?",
+    "lang": "Malayalam",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_081",
+    "type": "in_scope"
+  },
+  {
+    "query": "ਕੰਪਨੀ ਦੇ ਦਸਤਖਤ ਤੋਂ ਬਿਨਾਂ ਆਨਲਾਈਨ ਪੀਐਫ ਕਲੇਮ ਕਿਵੇਂ ਕਰੀਏ?",
+    "lang": "Punjabi",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_081",
+    "type": "in_scope"
+  },
+  {
+    "query": "آجر کے دستخط کے بغیر آن لائن پی ایف کلیم کیسے جمع کرائیں؟",
+    "lang": "Urdu",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_081",
+    "type": "in_scope"
+  },
+  {
+    "query": "চাকৰি সলনি কৰিলে পুৰণি পিএফ একাউণ্ট কেনেকৈ ট্ৰেন্সফাৰ কৰিব?",
+    "lang": "Assamese",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_034",
+    "type": "in_scope"
+  },
+  {
+    "query": "ଚାକିରି ଛାଡ଼ିବା ପରେ ପିଏଫ୍ ଟଙ୍କା କେବେ ଉଠାଇ ପାରିବେ?",
+    "lang": "Odia",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "नोकरी बदलला पर पुरान पीएफ खाता केना ट्रांसफर करी?",
+    "lang": "Maithili",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_034",
+    "type": "in_scope"
+  },
+  {
+    "query": "जागिर छोडेपछि पीएफ को पैसा कहिले निकाल्न सकिन्छ?",
+    "lang": "Nepali",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "नोकरी बदल्ल्यार पोरनें पीएफ खातें नव्या कंपनींत कशें ट्रान्सफर करचें?",
+    "lang": "Konkani",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_034",
+    "type": "in_scope"
+  },
+  {
+    "query": "नौकरी छोड़ने दे बाद पीएफ दा पैसा कदूं कढाई सकदे आं?",
+    "lang": "Dogri",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "साखरि नागारनायनि उनाव पीएफ रां माब्ला दिहुननो हायो?",
+    "lang": "Bodo",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "থবক থাদোক্লবা মতুংদা পিএফকী শেল করম্বা মতমদা লৌথোকপা য়াগনি?",
+    "lang": "Manipuri",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "कः यूएएन (UAN) इति किम् अस्ति?",
+    "lang": "Sanskrit",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "epfo_001",
+    "type": "in_scope"
+  },
+  {
+    "query": "نوکری تراونہ پتہ پی ایف پونسہ کر ہیکو کڈتھ؟",
+    "lang": "Kashmiri",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "نوڪري ڇڏڻ کان پوءِ پي ايف جا پئسا ڪڏهن ڪڍي سگهجن ٿا؟",
+    "lang": "Sindhi",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "ᱠᱟᱹᱢᱤ ᱵᱟᱹᱜᱤ ᱛᱟᱭᱚᱢ ᱯᱤᱮᱯᱷ ᱴᱟᱠᱟ ᱛᱤᱥ ᱚᱰᱚᱠ ᱜᱟᱱᱚᱜᱼᱟ?",
+    "lang": "Santali",
+    "tier": "Scheduled-Indic",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "PF transfer ho gaya par pension ka paisa transfer nahi dikh raha",
+    "lang": "Hinglish",
+    "tier": "Look-Alike",
+    "expected_faq_id": "member_127",
+    "type": "in_scope"
+  },
+  {
+    "query": "UMANG app se face scan karke apna UAN number kaise generate kare",
+    "lang": "Hinglish",
+    "tier": "Look-Alike",
+    "expected_faq_id": "epfo_073",
+    "type": "in_scope"
+  },
+  {
+    "query": "Mandatory PF katne ke liye monthly salary ceiling 2026 mein kya hai?",
+    "lang": "Hinglish",
+    "tier": "Look-Alike",
+    "expected_faq_id": "member_039",
+    "type": "in_scope"
+  },
+  {
+    "query": "Pensioner ko har saal Digital Life Certificate Jeevan Pramaan kab dena hota hai?",
+    "lang": "Hinglish",
+    "tier": "Look-Alike",
+    "expected_faq_id": "member_116",
+    "type": "in_scope"
+  },
+  {
+    "query": "EPFO portal par Date of Exit Mark Exit kaise update karein?",
+    "lang": "Hinglish",
+    "tier": "Look-Alike",
+    "expected_faq_id": "member_128",
+    "type": "in_scope"
+  },
+  {
+    "query": "How is monthly EPS 1995 pension calculated from pensionable salary?",
+    "lang": "English",
+    "tier": "Look-Alike",
+    "expected_faq_id": "member_087",
+    "type": "in_scope"
+  },
+  {
+    "query": "How to apply for a new passport online in India?",
+    "lang": "English",
+    "tier": "Out-of-Scope",
+    "expected_faq_id": null,
+    "type": "out_of_scope"
+  },
+  {
+    "query": "आयुष्मान भारत गोल्डन कार्ड कैसे बनवाएं?",
+    "lang": "Hindi",
+    "tier": "Out-of-Scope",
+    "expected_faq_id": null,
+    "type": "out_of_scope"
+  },
+  {
+    "query": "ரயில் டிக்கெட் முன்பதிவு ரத்து செய்வது எப்படி?",
+    "lang": "Tamil",
+    "tier": "Out-of-Scope",
+    "expected_faq_id": null,
+    "type": "out_of_scope"
+  },
+  {
+    "query": "SBI home loan interest rate kya chal raha hai?",
+    "lang": "Hinglish",
+    "tier": "Out-of-Scope",
+    "expected_faq_id": null,
+    "type": "out_of_scope"
+  },
+  {
+    "query": "মমতা বন্দ্যোপাধ্যায়ের লক্ষ্মীর ভাণ্ডার প্রকল্পের টাকা কবে ঢুকবে?",
+    "lang": "Bengali",
+    "tier": "Out-of-Scope",
+    "expected_faq_id": null,
+    "type": "out_of_scope"
+  }
+]

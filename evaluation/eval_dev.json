@@ -1,0 +1,107 @@
+[
+  {
+    "query": "How do I transfer my PF when switching jobs?",
+    "lang": "English",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_034",
+    "type": "in_scope"
+  },
+  {
+    "query": "UAN kya hota hai aur iska kya fayda hai?",
+    "lang": "Hinglish",
+    "tier": "Code-Mixed",
+    "expected_faq_id": "epfo_001",
+    "type": "in_scope"
+  },
+  {
+    "query": "नौकरी छोड़ने के बाद पीएफ का पैसा कब निकाल सकते हैं?",
+    "lang": "Hindi",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "नवीन कंपनीत जुने पीएफ खाते कसे ट्रान्सफर करायचे?",
+    "lang": "Marathi",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_034",
+    "type": "in_scope"
+  },
+  {
+    "query": "முதல் வேலைக்கு சேரும் ஊழியர்களுக்கு 15000 ரூபாய் ஊக்கத்தொகை எப்படி கிடைக்கும்?",
+    "lang": "Tamil",
+    "tier": "High-Resource",
+    "expected_faq_id": "epfo_049",
+    "type": "in_scope"
+  },
+  {
+    "query": "పీఎఫ్ పెన్షన్ ఏ వయసులో వస్తుంది?",
+    "lang": "Telugu",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_092",
+    "type": "in_scope"
+  },
+  {
+    "query": "কোম্পানির স্বাক্ষর ছাড়া অনলাইনে পিএফ ক্লেম করা যায় কি?",
+    "lang": "Bengali",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_081",
+    "type": "in_scope"
+  },
+  {
+    "query": "નોકરી બદલ્યા પછી પીએફ ખાતું કેવી રીતે ટ્રાન્સફર કરવું?",
+    "lang": "Gujarati",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_034",
+    "type": "in_scope"
+  },
+  {
+    "query": "ನೌಕರಿ ಬಿಟ್ಟ ನಂತರ ಪಿಎಫ್ ಹಣವನ್ನು ಯಾವಾಗ ಹಿಂಪಡೆಯಬಹುದು?",
+    "lang": "Kannada",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "ജോലി മാറുമ്പോൾ പഴയ പിഎഫ് അക്കൗണ്ട് എങ്ങനെ ട്രാൻസ്ഫർ ചെയ്യാം?",
+    "lang": "Malayalam",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_034",
+    "type": "in_scope"
+  },
+  {
+    "query": "ਨੌਕਰੀ ਛੱਡਣ ਤੋਂ ਬਾਅਦ ਪੀਐਫ ਦੇ ਪੈਸੇ ਕਦੋਂ ਕਢਵਾ ਸਕਦੇ ਹਾਂ?",
+    "lang": "Punjabi",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "ملازمت چھوڑنے کے بعد پی ایف کی رقم کب نکالی جا سکتی ہے؟",
+    "lang": "Urdu",
+    "tier": "High-Resource",
+    "expected_faq_id": "member_033",
+    "type": "in_scope"
+  },
+  {
+    "query": "How to apply for PM Kisan Samman Nidhi installment?",
+    "lang": "English",
+    "tier": "Out-of-Scope",
+    "expected_faq_id": null,
+    "type": "out_of_scope"
+  },
+  {
+    "query": "आयकर रिटर्न ITR भरने की अंतिम तिथि क्या है?",
+    "lang": "Hindi",
+    "tier": "Out-of-Scope",
+    "expected_faq_id": null,
+    "type": "out_of_scope"
+  },
+  {
+    "query": "பான் கார்டு மற்றும் ஆதார் இணைப்பது எப்படி?",
+    "lang": "Tamil",
+    "tier": "Out-of-Scope",
+    "expected_faq_id": null,
+    "type": "out_of_scope"
+  }
+]
