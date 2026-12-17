@@ -198,7 +198,7 @@ PF Sathi/
 ## Local Quickstart & Verification
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/Davish-code/PF-Sathi.git
 cd "PF Sathi"
 pip install -r requirements.txt
 
