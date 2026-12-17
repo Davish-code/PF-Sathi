@@ -1,4 +1,4 @@
-# PF Saathi — Zero-Hallucination Multilingual EPFO & PMVBRY Assistant
+# PF Saathi — Multilingual EPFO & PMVBRY Assistant
 
 [![Model Compliance](https://img.shields.io/badge/AI%20Model-Param%202%20Embedding%20Only-124542)](https://bharatgen.com)
 [![Languages](https://img.shields.io/badge/Languages-22%20Indic%20%2B%20EN%20%2B%20Hinglish-1F5E3B)](#multi-task-evaluation-benchmarks)
