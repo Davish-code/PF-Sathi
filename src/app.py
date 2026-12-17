@@ -7,6 +7,13 @@ from typing import Any, Dict, Optional, Tuple
 import numpy as np
 import streamlit as st
 
+import sys
+from pathlib import Path
+
+_ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(_ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(_ROOT_DIR))
+
 from src import atlas, calculator, drift_radar, embed, scam_shield, store
 from src.config import (
     CLUSTER_SIM_THRESHOLD,
