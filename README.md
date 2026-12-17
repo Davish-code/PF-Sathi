@@ -3,8 +3,8 @@
 [![Model Compliance](https://img.shields.io/badge/AI%20Model-Param%202%20Embedding%20Only-124542)](https://bharatgen.com)
 [![Languages](https://img.shields.io/badge/Languages-22%20Indic%20%2B%20EN%20%2B%20Hinglish-1F5E3B)](#multi-task-evaluation-benchmarks)
 [![Offline Ready](https://img.shields.io/badge/Demo%20Mode-100%25%20Offline%20Verified%20(21%2F21)-B4651E)](#2-minute-judge-walkthrough-100-offline-ready)
-[![Live Demo](https://img.shields.io/badge/Live%20App-Streamlit%20Cloud-FF4B4B?logo=streamlit)](<YOUR_LIVE_STREAMLIT_URL>)
-[![Walkthrough Video](https://img.shields.io/badge/Video-90s%20Demo%20Walkthrough-16202A)](<YOUR_DEMO_VIDEO_URL>)
+[![Live Demo](https://img.shields.io/badge/Live%20App-Streamlit%20Cloud-FF4B4B?logo=streamlit)](https://pf-sathi-cupdfwuauqk6wxptekkz4e.streamlit.app/)
+[![Walkthrough Video](https://img.shields.io/badge/Video-90s%20Demo%20Walkthrough-16202A)](https://drive.google.com/file/d/1g7u4InJPc5UmAvnJQJU1ZvOHIuB3lKH3/view?usp=sharing)
 
 **PF Saathi** is a zero-shot multilingual retrieval, fraud-protection, and self-healing helpdesk assistant for India's **EPFO, EPS-95, EDLI, and PMVBRY** rules spanning **all 22 Scheduled Indian languages, English, and Hinglish**.
 
